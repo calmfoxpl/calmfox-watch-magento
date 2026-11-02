@@ -1,5 +1,5 @@
 {
-    "schema": 1,
+    "schema": 2,
     "plugin": "1.0.0",
     "status": "warn",
     "checks": [
@@ -148,6 +148,23 @@
             "at": "2026-06-02T04:11:00+00:00",
             "mode": "manual",
             "by": null
+        }
+    ],
+    "inventory": [
+        {
+            "type": "package",
+            "name": "magento/framework",
+            "version": "103.0.7-p3"
+        },
+        {
+            "type": "package",
+            "name": "magento/product-community-edition",
+            "version": "2.4.7-p3"
+        },
+        {
+            "type": "package",
+            "name": "vendor/platnosci-online",
+            "version": "3.4.2"
         }
     ]
 }

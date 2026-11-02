@@ -63,7 +63,12 @@ class PayloadProvider
             // na uzgodnienie migawki wersji.
             $this->history->reconcile();
             $result = $this->securityChecks->run();
-            $payload = PayloadBuilder::security(Version::NUMBER, $result['checks'], $this->history->all());
+            $payload = PayloadBuilder::security(
+                Version::NUMBER,
+                $result['checks'],
+                $this->history->all(),
+                InstalledPackages::inventory($this->paths->vendor())
+            );
             $this->cache->set($key, $payload, self::SECURITY_TTL);
 
             return $payload;

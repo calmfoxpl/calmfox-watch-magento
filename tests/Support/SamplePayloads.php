@@ -7,6 +7,7 @@ namespace Calmfox\Watch\Tests\Support;
 use Calmfox\Watch\Core\AdminFingerprint;
 use Calmfox\Watch\Core\CheckNormalizer;
 use Calmfox\Watch\Core\CheckResult;
+use Calmfox\Watch\Core\Inventory;
 use Calmfox\Watch\Core\PayloadBuilder;
 
 /**
@@ -115,6 +116,14 @@ final class SamplePayloads
                 'mode' => 'manual',
                 'by' => null,
             ],
-        ]);
+        ], Inventory::fromInstalled([
+            'root' => ['name' => 'klient/sklep'],
+            'versions' => [
+                'klient/sklep' => ['pretty_version' => 'dev-main', 'version' => 'dev-main'],
+                'magento/framework' => ['pretty_version' => '103.0.7-p3', 'version' => '103.0.7.0-patch3'],
+                'magento/product-community-edition' => ['pretty_version' => '2.4.7-p3', 'version' => '2.4.7.0-patch3'],
+                'vendor/platnosci-online' => ['pretty_version' => '3.4.2', 'version' => '3.4.2.0'],
+            ],
+        ]));
     }
 }
